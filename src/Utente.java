@@ -15,7 +15,7 @@ public class Utente {
 
     //CAMPI
 
-    private Date datanascita;
+    private String datanascita;
     private String nome;
     private String cognome;
     private String username;
@@ -39,7 +39,7 @@ public class Utente {
 
     public Utente (String datanascita,String nome, String cognome, String username, String password, String indirizzo) throws IOException, ParseException {
 
-        this.datanascita = formatter.parse(datanascita);
+        this.datanascita = datanascita;
         this.nome = nome;
         this.cognome = cognome;
         this.username = username;
@@ -51,6 +51,8 @@ public class Utente {
         FileWriter fw = new FileWriter(f,true);
         BufferedWriter bw = new BufferedWriter(fw);
         bw.write(nome+","+cognome+","+username+","+password+","+datanascita+","+indirizzo+","+ruolo);
+        bw.newLine();
+        bw.close();
 
     }
     /**
@@ -64,7 +66,7 @@ public class Utente {
      * @param indirizzo è l'indirizzo dove l'utente è locato
      * @param ruolo è il ruolo che assegnamo al cliente
      */
-    public Utente (Date datanascita,String nome, String cognome, String username, String password, String indirizzo, String ruolo) throws IOException {
+    public Utente (String datanascita,String nome, String cognome, String username, String password, String indirizzo, String ruolo) throws IOException {
 
         this.datanascita = datanascita;
         this.nome = nome;
@@ -87,7 +89,7 @@ public class Utente {
      * Restituisce la data di nascita
      * @return la data di nascita
      */
-    public Date getDatanascita() {
+    public String getDatanascita() {
         return datanascita;
     }
 
@@ -95,7 +97,7 @@ public class Utente {
      * imposta la data di nascita
      * @param datanascita la data di nascita
      */
-    public void setDatanascita(Date datanascita) {
+    public void setDatanascita(String datanascita) {
         this.datanascita = datanascita;
     }
 

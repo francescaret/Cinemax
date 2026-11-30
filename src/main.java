@@ -37,9 +37,10 @@ public static void main (String[] args) throws IOException, NoSuchAlgorithmExcep
                 break;
             case 3:
                 System.out.print("Registrazione:");
+                sc.nextLine();
 
                 //data
-                System.out.print("\nInserisci data di nascita in formato yyyy-MM--dd: \n");
+                System.out.print("\nInserisci data di nascita in formato yyyy-MM-dd: \n");
                 String data = sc.nextLine();
                 //nome
                 System.out.print("Inserisci Nome\n");
@@ -58,26 +59,31 @@ public static void main (String[] args) throws IOException, NoSuchAlgorithmExcep
                 String indirizzo = sc.nextLine();
 
                 Utente utente = new Utente(data, nome, cognome, username, password, indirizzo);
-                System.out.print("Utente registrato, puoi procedere con il login");
+                System.out.print("Utente registrato, puoi procedere con il login\n");
 
 
             case 4:
-                System.out.print("Login");
+                System.out.println("Login");
 
+                sc.nextLine();
                 System.out.print("Inserisci un Username\n");
                 username = sc.nextLine();
                 System.out.print("Inserisci password\n");
                 password = gp.hashPassword(sc.nextLine());
+
                 String delim = ",";
                 String[] informazioniutente = new String[7];
                 String riga;
                 while ((riga = br.readLine()) != null) {
                     informazioniutente = riga.split(delim);
 
-                    if (username == informazioniutente[2] && password == informazioniutente[3]) {
+                    if (username.equals(informazioniutente[2]) && password.equals(informazioniutente[3])) {
                         FlagRuoloUtente = Ruoli.valueOf(informazioniutente[6]);
+                        System.out.println("Login eseguito con successo");
                     }
                 }
+                if (FlagRuoloUtente == null) System.out.println("\nL'utente non esiste o i dati sono incorretti");
+
                 break;
             default:
                 System.out.print("Inserire un numero da 1 a 4 in base all'opzione desiderata");
@@ -88,12 +94,13 @@ public static void main (String[] args) throws IOException, NoSuchAlgorithmExcep
         case CLIENTE:
             System.out.println("Benvenuto " + username);
             do {
-                System.out.println("Scegli un'opzione (Inserisci un numero): \n1. Visualizza prenotazioni\n2. Crea prenotazione\n3. Elimina prenotazione\n4. Modifica prenotazione\n5. Esci");
+                System.out.println("\nScegli un'opzione (Inserisci un numero): \n1. Visualizza prenotazioni\n2. Crea prenotazione\n3. Elimina prenotazione\n4. Modifica prenotazione\n5. Esci");
                 int scelta = sc.nextInt();
                 switch (scelta) {
                     case 1:
-                        prenotazioni.trovaPrenotazione(username);
+                        //prenotazioni.trovaPrenotazione(username);
                     case 2:
+                        sc.nextLine();
                         System.out.print("Inserisci il nome del film da prenotare");
                         String filmPrenotato = sc.nextLine();
                         //prenotazioni.creaPrenotazione(username, filmPrenotato, proiezioni);
