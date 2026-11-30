@@ -43,11 +43,7 @@ public class Prenotazioni {
             bw.write(prenotazioni.get(i));
             bw.newLine();
         }
-        new FileWriter("data/prenotazioni.csv", false).close(); //elimina i contenuti del file
-        for (int i=0; i < prenotazioni.size(); i++) { //riscrive tutta la lista
-            bw.write(prenotazioni.get(i));
-            bw.newLine();
-        }
+        bw.close();
     }
 
     public void eliminaPrenotazione(String username, String titolo, String data) throws IOException, ParseException{
@@ -63,6 +59,7 @@ public class Prenotazioni {
             bw.write(prenotazioni.get(i));
             bw.newLine();
         }
+        bw.close();
     }
 
 

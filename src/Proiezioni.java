@@ -64,14 +64,24 @@ public class Proiezioni {
         f.setData_ora(data);
         proiezioni.add(f);
 
-        bw.write(f.toString());
+        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
+            bw.write(proiezioni.get(i).toString());
+            bw.newLine();
+        }
+        bw.close();
     }
 
     public void aggiungiProiezioneCustom(String data, String titolo, String genere, String regista, String anno, String durata, String eta_minima, String prezzo_biglietto) throws IOException, ParseException {
         Film f = new Film(data, titolo, genere, regista, anno, durata, eta_minima, prezzo_biglietto);
         proiezioni.add(f);
 
-        bw.write(f.toString());
+        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
+            bw.write(proiezioni.get(i).toString());
+            bw.newLine();
+        }
+        bw.close();
     }
 
     public void eliminaProiezione(String t) throws IOException {
@@ -83,23 +93,40 @@ public class Proiezioni {
                 System.out.print("Film non trovato");
             };
         }
-
+        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
+            bw.write(proiezioni.get(i).toString());
+            bw.newLine();
+        }
+        bw.close();
     }
 
-    public void modificaDataOra(String t, String d) throws FileNotFoundException, ParseException {
+    public void modificaDataOra(String t, String d) throws FileNotFoundException, ParseException, IOException {
         for (int i = 0; i < proiezioni.size(); i++) {
             if (t.equals(proiezioni.get(i).getTitolo())) {
                 proiezioni.get(i).setData_ora(formatter.parse(d));
             }
         }
+        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
+            bw.write(proiezioni.get(i).toString());
+            bw.newLine();
+        }
+        bw.close();
     }
-    public void modificaPrezzo_biglietto(String t, double pb) throws FileNotFoundException {
+    public void modificaPrezzo_biglietto(String t, double pb) throws FileNotFoundException, IOException {
             for (int i=0; i<proiezioni.size(); i++){
                 if (t.equals(proiezioni.get(i).getTitolo())){
                     proiezioni.get(i).setPrezzo_biglietto(pb);
                 }
             }
+        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
+            bw.write(proiezioni.get(i).toString());
+            bw.newLine();
         }
+        bw.close();
+    }
     public void visualizzaProiezioni() throws FileNotFoundException {
         for(int i=0; i<proiezioni.size();i++) {
             System.out.print(proiezioni.get(i));
