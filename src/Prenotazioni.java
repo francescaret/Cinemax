@@ -43,6 +43,7 @@ public class Prenotazioni {
             bw.write(prenotazioni.get(i));
             bw.newLine();
         }
+        bw.close();
     }
 
     public void eliminaPrenotazione(String username, String titolo, String data) throws IOException, ParseException{
@@ -58,6 +59,7 @@ public class Prenotazioni {
             bw.write(prenotazioni.get(i));
             bw.newLine();
         }
+        bw.close();
     }
 
 

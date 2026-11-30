@@ -69,6 +69,7 @@ public class Proiezioni {
             bw.write(proiezioni.get(i).toString());
             bw.newLine();
         }
+        bw.close();
     }
 
     public void aggiungiProiezioneCustom(String data, String titolo, String genere, String regista, String anno, String durata, String eta_minima, String prezzo_biglietto) throws IOException, ParseException {
@@ -80,6 +81,7 @@ public class Proiezioni {
             bw.write(proiezioni.get(i).toString());
             bw.newLine();
         }
+        bw.close();
     }
 
     public void eliminaProiezione(String t) throws IOException {
@@ -96,6 +98,7 @@ public class Proiezioni {
             bw.write(proiezioni.get(i).toString());
             bw.newLine();
         }
+        bw.close();
     }
 
     public void modificaDataOra(String t, String d) throws FileNotFoundException, ParseException, IOException {
@@ -109,6 +112,7 @@ public class Proiezioni {
             bw.write(proiezioni.get(i).toString());
             bw.newLine();
         }
+        bw.close();
     }
     public void modificaPrezzo_biglietto(String t, double pb) throws FileNotFoundException, IOException {
             for (int i=0; i<proiezioni.size(); i++){
@@ -121,6 +125,7 @@ public class Proiezioni {
             bw.write(proiezioni.get(i).toString());
             bw.newLine();
         }
+        bw.close();
     }
     public void visualizzaProiezioni() throws FileNotFoundException {
         for(int i=0; i<proiezioni.size();i++) {
