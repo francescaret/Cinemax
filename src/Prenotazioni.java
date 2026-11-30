@@ -38,7 +38,31 @@ public class Prenotazioni {
 
         prenotazioni.add(username + "," + informazioniFilm);
 
-        bw.write(username + "," + informazioniFilm);
+        new FileWriter("data/prenotazioni.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < prenotazioni.size(); i++) { //riscrive tutta la lista
+            bw.write(prenotazioni.get(i));
+            bw.newLine();
+        }
+        new FileWriter("data/prenotazioni.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < prenotazioni.size(); i++) { //riscrive tutta la lista
+            bw.write(prenotazioni.get(i));
+            bw.newLine();
+        }
+    }
+
+    public void eliminaPrenotazione(String username, String titolo, String data) throws IOException, ParseException{
+        String informazioniFilm = proiezioni.cercaProiezioneConData(titolo, data).toString();
+        String prenotazionedaeliminare =username + "," + informazioniFilm;
+        for(int i=0; i < prenotazioni.size();i++){
+            if(prenotazioni.get(i)==prenotazionedaeliminare){
+                prenotazioni.remove(i);
+            }
+        }
+        new FileWriter("data/prenotazioni.csv", false).close(); //elimina i contenuti del file
+        for (int i=0; i < prenotazioni.size(); i++) { //riscrive tutta la lista
+            bw.write(prenotazioni.get(i));
+            bw.newLine();
+        }
     }
 
 
