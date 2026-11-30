@@ -48,7 +48,7 @@ public class Utente {
         this.ruolo = Ruoli.valueOf("CLIENTE");
         //Salvo l'oggetto utente nel file
         File f= new File("data/utenti.csv");
-        FileWriter fw = new FileWriter(f);
+        FileWriter fw = new FileWriter(f,true);
         BufferedWriter bw = new BufferedWriter(fw);
         bw.write(nome+","+cognome+","+username+","+password+","+datanascita+","+indirizzo+","+ruolo);
 
