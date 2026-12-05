@@ -242,16 +242,21 @@ public static void main (String[] args) throws IOException, NoSuchAlgorithmExcep
             //code
             System.out.println("Benvenuto " + username);
             do {
-                System.out.println("\nScegli un'opzione (Inserisci un numero): \n1. Modifica proiezione\n2. Crea proiezione\n3. Elimina proiezione\n4. Esci");
+                System.out.println("\nScegli un'opzione (Inserisci un numero): \n1. Cerca prenotazioni\n2. Visualizza prenotazioni\n3. Esci");
                 int scelta = sc.nextInt();
                 switch (scelta) {
                     case 1:
                         //cerca
+                        System.out.print("Inserisci l'username per cercare le prenotazioni");
+                        String usernameCercato = sc.nextLine();
 
+                        prenotazioni.trovaPrenotazione(usernameCercato);
                         break;
                     case 2:
                         //visualizza (tutte le prenotazioni)
 
+
+                        prenotazioni.visualizzaPrenotazioni();
                         break;
                     case 3:
                         uscita=true;
