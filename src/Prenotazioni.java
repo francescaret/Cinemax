@@ -35,14 +35,10 @@ public class Prenotazioni {
     //METODI
     public void aggiungiPrenotazione(String username, String titolo, String data) throws IOException, ParseException {
         String informazioniFilm = proiezioni.cercaProiezioneConData(titolo, data).toString();
-
         prenotazioni.add(username + "," + informazioniFilm);
+        bw.write(username + "," + informazioniFilm);
+        bw.newLine();
 
-        new FileWriter("data/prenotazioni.csv", false).close(); //elimina i contenuti del file
-        for (int i=0; i < prenotazioni.size(); i++) { //riscrive tutta la lista
-            bw.write(prenotazioni.get(i));
-            bw.newLine();
-        }
         bw.close();
     }
 

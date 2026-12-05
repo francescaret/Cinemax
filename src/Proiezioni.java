@@ -63,24 +63,16 @@ public class Proiezioni {
         Film f = new Film(titolo);
         f.setData_ora(data);
         proiezioni.add(f);
-
-        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
-        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
-            bw.write(proiezioni.get(i).toString());
-            bw.newLine();
-        }
+        bw.write(f.toString());
+        bw.newLine();
         bw.close();
     }
 
     public void aggiungiProiezioneCustom(String data, String titolo, String genere, String regista, String anno, String durata, String eta_minima, String prezzo_biglietto) throws IOException, ParseException {
         Film f = new Film(data, titolo, genere, regista, anno, durata, eta_minima, prezzo_biglietto);
         proiezioni.add(f);
-
-        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
-        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
-            bw.write(proiezioni.get(i).toString());
-            bw.newLine();
-        }
+        bw.write(f.toString());
+        bw.newLine();
         bw.close();
     }
 
