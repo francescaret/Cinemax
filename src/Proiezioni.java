@@ -4,6 +4,7 @@ import java.text.ParseException;
 import java.util.*;
 import java.text.SimpleDateFormat;
 import java.io.*;
+import java.lang.*;
 
 /**
  * Un oggetto della classe <code>Proiezieni</code> rappresenta
@@ -76,9 +77,9 @@ public class Proiezioni {
         bw.close();
     }
 
-    public void eliminaProiezione(String t) throws IOException {
+    public void eliminaProiezione(String t, String data) throws IOException {
         for (int i=0; i<proiezioni.size(); i++){
-            if (t.equals(proiezioni.get(i).getTitolo())){
+            if (t.equals(proiezioni.get(i).getTitolo()) && data.equals(proiezioni.get(i).getData_ora().toString())){
                 proiezioni.remove(i);
             }
             else {
@@ -93,31 +94,26 @@ public class Proiezioni {
         bw.close();
     }
 
-    public void modificaDataOra(String t, String d) throws FileNotFoundException, ParseException, IOException {
-        for (int i = 0; i < proiezioni.size(); i++) {
-            if (t.equals(proiezioni.get(i).getTitolo())) {
-                proiezioni.get(i).setData_ora(formatter.parse(d));
+    public void modificaDataOra(String t, String dataVecchia, String dataNuova) throws FileNotFoundException, ParseException, IOException {
+            if (cercaProiezioneConData(t, dataVecchia) != null) {
+                Film filmModificato = cercaProiezione(t);
+
+                eliminaProiezione(t, dataVecchia);
+
+                aggiungiProiezioneCustom(dataNuova, filmModificato.getTitolo(), filmModificato.getGenere().toString(), filmModificato.getRegista(), String.valueOf(filmModificato.getAnno()), String.valueOf(filmModificato.getDurata_minuti()), String.valueOf(filmModificato.getEta_minima()), String.valueOf(filmModificato.getPrezzo_biglietto()));
+
             }
-        }
-        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
-        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
-            bw.write(proiezioni.get(i).toString());
-            bw.newLine();
-        }
-        bw.close();
     }
-    public void modificaPrezzo_biglietto(String t, double pb) throws FileNotFoundException, IOException {
-            for (int i=0; i<proiezioni.size(); i++){
-                if (t.equals(proiezioni.get(i).getTitolo())){
-                    proiezioni.get(i).setPrezzo_biglietto(pb);
-                }
+
+    public void modificaPrezzo_biglietto(String t, String data, double pb) throws FileNotFoundException, IOException, ParseException {
+            if (cercaProiezioneConData(t, data) != null) {
+                Film filmModificato = cercaProiezione(t);
+
+                eliminaProiezione(t, data);
+
+                aggiungiProiezioneCustom(data, filmModificato.getTitolo(), filmModificato.getGenere().toString(), filmModificato.getRegista(), String.valueOf(filmModificato.getAnno()), String.valueOf(filmModificato.getDurata_minuti()), String.valueOf(filmModificato.getEta_minima()), String.valueOf(pb));
+
             }
-        new FileWriter("data/proiezioniattuali.csv", false).close(); //elimina i contenuti del file
-        for (int i=0; i < proiezioni.size(); i++) { //riscrive tutta la lista
-            bw.write(proiezioni.get(i).toString());
-            bw.newLine();
-        }
-        bw.close();
     }
     public void visualizzaProiezioni() throws FileNotFoundException {
         for(int i=0; i<proiezioni.size();i++) {
@@ -143,4 +139,4 @@ public class Proiezioni {
         return null;
     }
 
-    }
+}

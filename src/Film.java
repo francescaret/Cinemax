@@ -74,6 +74,17 @@ public class Film {
         this.prezzo_biglietto = Double.parseDouble(prezzo_biglietto);
     }
 
+    public Film (Date data_ora, String titolo, Generi genere, String regista, int anno, int durata_minuti, int eta_minima, double prezzo_biglietto) {
+        this.data_ora = data_ora;
+        this.titolo = titolo;
+        this.genere = genere;
+        this.regista = regista;
+        this.anno = anno;
+        this.durata_minuti = durata_minuti;
+        this.eta_minima = eta_minima;
+        this.prezzo_biglietto = prezzo_biglietto;
+    }
+
     //METODI
     /**
      * Restituisce le ore

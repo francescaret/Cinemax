@@ -89,10 +89,12 @@ public class Prenotazioni {
         }
         return false;
     }
-    public void modificaPrenotazione(String u, String t, String datavecchia, String datanuova)throws IOException, ParseException{
+    public boolean modificaPrenotazione(String u, String t, String datavecchia, String datanuova)throws IOException, ParseException{
         if(trovaPrenotazioneConData(u, datavecchia)){
             eliminaPrenotazione(u, t, datavecchia);
             aggiungiPrenotazione(u, t, datanuova);
+            return true;
         }
+        return false;
     }
 }
