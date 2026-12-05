@@ -38,7 +38,6 @@ public class Prenotazioni {
         prenotazioni.add(username + "," + informazioniFilm);
         bw.write(username + "," + informazioniFilm);
         bw.newLine();
-
         bw.close();
     }
 
@@ -76,5 +75,24 @@ public class Prenotazioni {
             System.out.println("nessuna prenotazione trovata");
         }
 
+    }
+    public boolean trovaPrenotazioneConData(String u, String data)throws IOException{
+        String[] colonne = new String[3];
+        String riga;
+
+        while ((riga = br.readLine()) != null) {
+            colonne = riga.split(",");
+
+            if (u.equals(colonne[1]) && data.equals(colonne[3])) {
+            return true;
+            }
+        }
+        return false;
+    }
+    public void modificaPrenotazione(String u, String t, String datavecchia, String datanuova)throws IOException, ParseException{
+        if(trovaPrenotazioneConData(u, datavecchia)){
+            eliminaPrenotazione(u, t, datavecchia);
+            aggiungiPrenotazione(u, t, datanuova);
+        }
     }
 }
