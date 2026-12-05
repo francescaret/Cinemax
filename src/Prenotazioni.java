@@ -97,4 +97,9 @@ public class Prenotazioni {
         }
         return false;
     }
+    public void visualizzaPrenotazioni(){
+        for (int i=0; i<prenotazioni.size(); i++){
+            System.out.println(prenotazioni.get(i));
+        }
+    }
 }
