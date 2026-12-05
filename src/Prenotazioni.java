@@ -63,20 +63,22 @@ public class Prenotazioni {
     }
 
 
-    public Boolean trovaPrenotazione(String u) throws IOException {
+    public void trovaPrenotazione(String u) throws IOException {
         String[] colonne = new String[3];
         String riga;
+        boolean trovata=false;
 
         while ((riga = br.readLine()) != null) {
             colonne = riga.split(",");
 
             if (u.equals(colonne[1])) {
                 System.out.println(colonne);
-                return true;
+                trovata=true;
             }
         }
-        System.out.println("Nessuna prenotazione trovata");
-        return false;
+        if (!trovata){
+            System.out.println("nessuna prenotazione trovata");
+        }
 
     }
 }

@@ -98,7 +98,7 @@ public static void main (String[] args) throws IOException, NoSuchAlgorithmExcep
                 int scelta = sc.nextInt();
                 switch (scelta) {
                     case 1:
-                        //prenotazioni.trovaPrenotazione(username);
+                        prenotazioni.trovaPrenotazione(username);
                     case 2:
                         sc.nextLine();
                         System.out.print("Inserisci il nome del film da prenotare");
