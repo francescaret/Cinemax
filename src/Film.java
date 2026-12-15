@@ -7,7 +7,7 @@ import java.text.ParseException;
  * Un oggetto della classe <code>Film</code> rappresenta
  * Un film nella banca dati del cinema
  *
- * @author
+ * @author Francesco Caretta
  */
 
 public class Film {
@@ -63,6 +63,19 @@ public class Film {
     }
 
     //COSTRUTTORE CON TUTTI
+    /**
+     * Costruisce un oggetto che rappresenta un film
+     * Creandone uno nuovo tramite tutti i parametri forniti come string
+     * @param data_ora la stringa contenente la data e l'ora della proiezioni
+     * @param titolo il titolo del film
+     * @param genere il genere del film
+     * @param regista il regista del film
+     * @param anno la stringa contenente l'anno della pubblicazione
+     * @param durata_minuti la stringa contenente la durata in minuti del film
+     * @param eta_minima la stringa contenente l'età minima per la visione
+     * @param prezzo_biglietto la stringa contenente il prezzo del biglietto
+     */
+
     public Film (String data_ora, String titolo, String genere, String regista, String anno, String durata_minuti, String eta_minima, String prezzo_biglietto) throws ParseException {
         this.data_ora = formatter.parse(data_ora);
         this.titolo = titolo;
@@ -73,7 +86,19 @@ public class Film {
         this.eta_minima = Integer.parseInt(eta_minima);
         this.prezzo_biglietto = Double.parseDouble(prezzo_biglietto);
     }
-
+    //COSTRUTTORE CON TUTTI
+    /**
+     * Costruisce un oggetto che rappresenta un film
+     * Creandone uno nuovo tramite tutti i parametri forniti come string
+     * @param data_ora la data e l'ora della proiezione
+     * @param titolo il titolo del film
+     * @param genere il genere del film
+     * @param regista il regista del film
+     * @param anno l'anno della pubblicazione
+     * @param durata_minuti la durata in minuti del film
+     * @param eta_minima l'età minima per la visione
+     * @param prezzo_biglietto il prezzo del biglietto
+     */
     public Film (Date data_ora, String titolo, Generi genere, String regista, int anno, int durata_minuti, int eta_minima, double prezzo_biglietto) {
         this.data_ora = data_ora;
         this.titolo = titolo;
