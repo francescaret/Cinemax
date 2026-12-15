@@ -18,6 +18,11 @@ public String hashPassword(String passwordEsatta) throws NoSuchAlgorithmExceptio
             MessageDigest md = MessageDigest.getInstance(this.algo);
             byte[] bytepasswordcifrata = md.digest(passwordEsatta.getBytes());
             String passwordcifrata=new String(bytepasswordcifrata, StandardCharsets.UTF_8);
+            StringBuilder passwordCifrata = new StringBuilder();
+
+            for (byte b : bytepasswordcifrata) {
+                passwordCifrata.append(String.format("%02x", b & 0xff));
+            }
             return passwordcifrata;
     }
 }
